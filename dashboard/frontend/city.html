@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>
+Parking | Kolding Pulse
+</title>
+
+<link
+rel="stylesheet"
+href="styles.css"
+/>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet"
+/>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+  /* ── Events section ─────────────────────────────────────── */
+  .events-section { width: 92%; max-width: 1200px; margin: 60px auto; }
+  .events-header { text-align: center; margin-bottom: 32px; }
+  .events-header h2 { font-size: 36px; font-weight: 800; color: #17324d; margin-bottom: 12px; }
+  .events-header p  { font-size: 16px; color: #64748b; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+
+  .events-kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+  }
+  .events-kpi {
+    background: white; border: 1px solid #e2e8f0; border-radius: 16px;
+    padding: 20px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.04); text-align: center;
+  }
+  .ekpi-label { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; }
+  .ekpi-val   { font-size: 26px; font-weight: 800; color: #17324d; line-height: 1; }
+
+  .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .events-panel {
+    background: white; border: 1px solid #e2e8f0; border-radius: 18px;
+    padding: 22px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.04);
+  }
+  .events-panel.full { grid-column: 1 / -1; }
+  .ep-title { font-size: 15px; font-weight: 700; color: #17324d; margin-bottom: 4px; }
+  .ep-hint  { font-size: 12px; color: #94a3b8; margin-bottom: 14px; }
+
+  .ev-finding-box { display: flex; flex-direction: column; gap: 16px; }
+  .ev-finding-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 5px 12px;
+    border-radius: 999px; letter-spacing: .06em; text-transform: uppercase; align-self: flex-start;
+  }
+  .ev-finding-tag.correlated { background: #dbeafe; color: #1d4ed8; }
+  .ev-finding-box > p { font-size: 14px; color: #475569; line-height: 1.65; margin: 0; }
+  .ev-finding-rule { border: none; border-top: 1px solid #e2e8f0; margin: 4px 0; }
+  .ev-finding-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #475569; line-height: 1.6; }
+  .ev-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="assets/kolding_kommune_image.png" alt="Kolding Kommune" />
+  </div>
+  <div class="nav-center">
+    <h1>Kolding Pulse</h1>
+    <p>Urban Intelligence Platform</p>
+  </div>
+  <div class="nav-right">
+    <a href="index.html">Overview</a>
+    <a href="city.html">City</a>
+    <a href="parking.html">Parking</a>
+    <a href="forecast.html">Forecast</a>
+    <a href="event.html">Event Idea</a>
+    <a href="kolding_quest.html">Kolding Quest</a>
+  </div>
+</nav>
+
+<!-- CITY HERO -->
+
+<section class="city-hero">
+
+<div class="hero-content">
+
+<h1>
+Urban Activity
+in Kolding
+</h1>
+
+<p>
+AI-powered city intelligence,
+movement patterns and urban
+activity insights.
+</p>
+
+</div>
+
+</section>
+
+<!-- CITY ANALYSIS -->
+
+<section class="city-intelligence">
+
+<div class="section-header">
+
+<h2>
+Urban Activity Intelligence
+</h2>
+
+<p>
+Visualizing when people were
+in the city and what types of
+places were open at that time.
+</p>
+
+</div>
+
+
+<!-- TABS -->
+
+<div class="heatmap-tabs">
+<button
+class="tab-btn active"
+onclick="switchHeatmap('weekday', this)"
+>
+Weekday
+</button>
+
+<button
+class="tab-btn"
+onclick="switchHeatmap('weekend', this)"
+>
+Weekend
+</button>
+
+<button
+class="tab-btn"
+onclick="switchHeatmap('holiday', this)"
+>
+Public Holiday
+</button>
+</div>
+
+<!-- HEATMAP -->
+
+<div class="heatmap-panel">
+
+<iframe
+id="heatmapFrame"
+src="./plotly_heatmaps/plotly_heatmap_weekday.html"
+frameborder="0"
+loading="lazy"
+>
+</iframe>
+
+</div>
+
+<!-- AI INSIGHT -->
+
+
+
+</section>
+
+
+
+<!-- ── Events Section ──────────────────────────────────────── -->
+<section class="events-section">
+
+  <div class="events-header">
+    <h2>Kolding Events 2026</h2>
+    <p>Event activity across Kolding — understanding how events relate to city life and pedestrian movement.</p>
+  </div>
+
+  <div class="events-kpi-row">
+    <div class="events-kpi"><div class="ekpi-label">Total Events</div><div class="ekpi-val" id="evTotal">—</div></div>
+    <div class="events-kpi"><div class="ekpi-label">Categories</div><div class="ekpi-val" id="evCats">—</div></div>
+    <div class="events-kpi"><div class="ekpi-label">Busiest Day</div><div class="ekpi-val" id="evBusiest">—</div></div>
+    <div class="events-kpi"><div class="ekpi-label">Peak Count</div><div class="ekpi-val" id="evPeak">—</div></div>
+  </div>
+
+  <div class="events-grid">
+
+    <div class="events-panel full">
+      <div class="ep-title">Events per Day — Timeline</div>
+      <div class="ep-hint">Number of events each day in Kolding, Jan – May 2026. Red = high density (≥10), amber = moderate (5–9), blue = low.</div>
+      <div id="evTimelineChart" style="height:300px"></div>
+    </div>
+
+    <div class="events-panel">
+      <div class="ep-title">Events by Category</div>
+      <div class="ep-hint">Top 15 event types across the period</div>
+      <div id="evCatChart" style="height:420px"></div>
+    </div>
+
+    <div class="events-panel">
+      <div class="ep-title">H1a — Hypothesis Check</div>
+      <div class="ep-hint">What the data actually tells us about events and foot traffic</div>
+      <div class="ev-finding-box">
+        <span class="ev-finding-tag correlated">Correlated — Not Causal</span>
+        <p>Events cluster on days with higher pedestrian movement. However, the data cannot confirm whether events <em>drive</em> foot traffic or simply coincide with naturally busier periods.</p>
+        <div class="ev-finding-rule"></div>
+        <div class="ev-finding-row"><span class="ev-icon">📅</span><span>Special event dates show elevated movement across all hours, not just during event times.</span></div>
+        <div class="ev-finding-row"><span class="ev-icon">⚠️</span><span>Movement data does not record <em>why</em> people came — attending an event, shopping, or passing through are indistinguishable.</span></div>
+        <div class="ev-finding-row"><span class="ev-icon">🔬</span><span>To establish causality, we would need survey data or entry-tracking per event.</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="insight-box">
+
+<h3>
+AI Insight
+</h3>
+
+<p id="heatmapInsight">
+
+Weekday activity is mainly
+driven by retail and service
+areas aligned with commuter
+movement.
+
+</p>
+
+</div>
+</section>
+
+<script>
+(function() {
+  const D = {"by_date": [{"date": "2026-01-01", "count": 1, "categories": ["Billedkunst"]}, {"date": "2026-01-02", "count": 6, "categories": ["Historisk", "Kunsth\u00e5ndv\u00e6rk", "Installation"]}, {"date": "2026-01-05", "count": 2, "categories": ["Education", "Sports & Fitness"]}, {"date": "2026-01-06", "count": 4, "categories": ["Sports & Fitness", "Education"]}, {"date": "2026-01-07", "count": 7, "categories": ["Sports & Fitness", "Education"]}, {"date": "2026-01-08", "count": 3, "categories": ["Sports & Fitness"]}, {"date": "2026-01-12", "count": 3, "categories": ["Education"]}, {"date": "2026-01-13", "count": 2, "categories": ["Sk\u00f8jtel\u00f8b", "Education"]}, {"date": "2026-01-19", "count": 1, "categories": ["Education"]}, {"date": "2026-01-22", "count": 1, "categories": ["Education"]}, {"date": "2026-01-27", "count": 2, "categories": ["Education"]}, {"date": "2026-02-17", "count": 1, "categories": ["Community"]}, {"date": "2026-02-19", "count": 1, "categories": ["Education"]}, {"date": "2026-02-25", "count": 1, "categories": ["Education"]}, {"date": "2026-02-26", "count": 1, "categories": ["Billedkunst"]}, {"date": "2026-03-06", "count": 1, "categories": ["Natur"]}, {"date": "2026-03-09", "count": 1, "categories": ["Sports & Fitness"]}, {"date": "2026-03-27", "count": 2, "categories": ["Kunsth\u00e5ndv\u00e6rk"]}, {"date": "2026-03-29", "count": 1, "categories": ["Kunsth\u00e5ndv\u00e6rk"]}, {"date": "2026-03-31", "count": 1, "categories": ["Workshop, B\u00f8rn"]}, {"date": "2026-04-07", "count": 1, "categories": ["Education"]}, {"date": "2026-04-09", "count": 2, "categories": ["Education"]}, {"date": "2026-04-10", "count": 1, "categories": ["Natur"]}, {"date": "2026-04-13", "count": 3, "categories": ["Sports & Fitness", "Education"]}, {"date": "2026-04-15", "count": 3, "categories": ["Workshop", "Education", "Danseundervisning"]}, {"date": "2026-04-16", "count": 1, "categories": ["Education"]}, {"date": "2026-04-19", "count": 1, "categories": ["Omvisning"]}, {"date": "2026-04-21", "count": 1, "categories": ["Workshop"]}, {"date": "2026-04-22", "count": 1, "categories": ["Lecture/Talk"]}, {"date": "2026-04-23", "count": 1, "categories": ["Education"]}, {"date": "2026-04-24", "count": 1, "categories": ["Omvisning"]}, {"date": "2026-04-25", "count": 1, "categories": ["Omvisning"]}, {"date": "2026-04-27", "count": 43, "categories": ["Sports & Fitness", "Dance & Arts", "Film: Action/Drama"]}, {"date": "2026-04-28", "count": 46, "categories": ["Sports & Fitness", "Film: Action/Drama", "Film: Other"]}, {"date": "2026-04-29", "count": 54, "categories": ["Sports & Fitness", "Film: Other", "Film: Action/Drama"]}, {"date": "2026-04-30", "count": 57, "categories": ["Sports & Fitness", "Film: Action/Drama", "Community"]}, {"date": "2026-05-01", "count": 23, "categories": ["Film: Action/Drama", "Sports & Fitness", "Film: Animation"]}, {"date": "2026-05-02", "count": 40, "categories": ["Religious", "Film: Action/Drama", "Film: Animation"]}, {"date": "2026-05-03", "count": 37, "categories": ["Religious", "Film: Action/Drama", "Film: Animation"]}, {"date": "2026-05-04", "count": 50, "categories": ["Sports & Fitness", "Film: Action/Drama", "Dance & Arts"]}, {"date": "2026-05-05", "count": 45, "categories": ["Sports & Fitness", "Film: Action/Drama", "Religious"]}, {"date": "2026-05-06", "count": 46, "categories": ["Sports & Fitness", "Film: Action/Drama", "Baby/barsel"]}, {"date": "2026-05-07", "count": 49, "categories": ["Sports & Fitness", "Film: Action/Drama", "Film: Other"]}, {"date": "2026-05-08", "count": 22, "categories": ["Film: Action/Drama", "Sports & Fitness", "Film: Other"]}], "by_category": [{"category": "Sports & Fitness", "count": 121}, {"category": "Film: Action/Drama", "count": 68}, {"category": "Religious", "count": 37}, {"category": "Film: Other", "count": 31}, {"category": "Film: Animation", "count": 26}, {"category": "Education", "count": 21}, {"category": "Film: Comedy/Romance", "count": 18}, {"category": "Dance & Arts", "count": 17}, {"category": "Lecture/Talk", "count": 16}, {"category": "Community", "count": 15}, {"category": "Film: Thriller", "count": 12}, {"category": "Other", "count": 11}, {"category": "Ketchersport, B\u00f8rn", "count": 11}, {"category": "Fitness/styrketr\u00e6ning", "count": 10}, {"category": "Show/stand up", "count": 10}, {"category": "Musik", "count": 9}, {"category": "Science Fiction", "count": 9}, {"category": "Danseundervisning", "count": 8}, {"category": "Omvisning", "count": 8}, {"category": "Workshop", "count": 7}, {"category": "Ketchersport", "count": 7}, {"category": "Ekskursion", "count": 7}, {"category": "Andet boldspil", "count": 6}, {"category": "Kunsth\u00e5ndv\u00e6rk", "count": 5}, {"category": "Vandretur/stavgang", "count": 5}, {"category": "Dokumentar", "count": 5}, {"category": "Lyrik/opl\u00e6sning", "count": 5}, {"category": "Skuespil", "count": 5}, {"category": "Rock/Pop", "count": 5}, {"category": "Anden forestilling", "count": 4}, {"category": "Billedkunst", "count": 3}, {"category": "Historisk", "count": 3}, {"category": "Natur", "count": 3}, {"category": "Lyrik/opl\u00e6sning, B\u00f8rn", "count": 3}, {"category": "For b\u00f8rn", "count": 3}, {"category": "Fodboldtr\u00e6ning", "count": 3}, {"category": "Jazz", "count": 3}, {"category": "Baby/barsel", "count": 3}, {"category": "Andet boldspil, B\u00f8rn", "count": 2}, {"category": "L\u00f8betr\u00e6ning/jogging, B\u00f8rn", "count": 2}, {"category": "Folk/Vise/Country", "count": 2}, {"category": "Klassisk", "count": 2}, {"category": "Skydning", "count": 2}, {"category": "Gospel/Kor/F\u00e6llessang", "count": 2}, {"category": "/jogging", "count": 2}, {"category": "Installation", "count": 1}, {"category": "Sk\u00f8jtel\u00f8b", "count": 1}, {"category": "Workshop, B\u00f8rn", "count": 1}, {"category": "H\u00e5ndboldkamp", "count": 1}, {"category": "Dans", "count": 1}, {"category": "Shopping", "count": 1}, {"category": "B\u00f8rneteater", "count": 1}, {"category": "/jogging, B\u00f8rn", "count": 1}, {"category": "Unknown", "count": 1}, {"category": "Fodboldkamp", "count": 1}, {"category": "Marked/byfest", "count": 1}, {"category": "Musik\n          , B\u00f8rn", "count": 1}, {"category": "Familiefilm", "count": 1}, {"category": "Funk/Blues/R&B", "count": 1}], "total": 571, "unique_categories": 59};
+  const NAVY='#17324d', BLUE='#3b82f6', AMBER='#f59e0b', LIGHT='#e2e8f0';
+  const FONT={family:'Inter, sans-serif',color:NAVY,size:11};
+  const cfg={displayModeBar:false,responsive:true};
+  const base={font:FONT,paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)'};
+
+  const busiest = D.by_date.reduce((a,b) => a.count>b.count?a:b);
+  document.getElementById('evTotal').textContent   = D.total;
+  document.getElementById('evCats').textContent    = D.unique_categories;
+  document.getElementById('evBusiest').textContent = busiest.date.slice(5);
+  document.getElementById('evPeak').textContent    = busiest.count;
+
+  const dates  = D.by_date.map(d=>d.date);
+  const counts = D.by_date.map(d=>d.count);
+
+  Plotly.newPlot('evTimelineChart',[{
+    x:dates, y:counts, type:'bar',
+    marker:{color:counts.map(c=>c>=10?'#c0392b':c>=5?AMBER:BLUE)},
+    hovertemplate:'<b>%{x}</b><br>%{y} events<extra></extra>',
+  }],{
+    ...base,
+    margin:{l:40,r:20,t:10,b:60},
+    xaxis:{gridcolor:LIGHT,tickangle:-45,tickfont:{size:9}},
+    yaxis:{gridcolor:LIGHT,title:'Events'},
+    bargap:0.3,
+  },cfg);
+
+  const top15=D.by_category.slice(0,15);
+  Plotly.newPlot('evCatChart',[{
+    x:top15.map(c=>c.count), y:top15.map(c=>c.category),
+    type:'bar', orientation:'h',
+    marker:{color:top15.map((_,i)=>`rgba(59,130,246,${1-i*0.045})`)},
+    text:top15.map(c=>c.count), textposition:'outside',
+    hovertemplate:'<b>%{y}</b><br>%{x} events<extra></extra>',
+  }],{
+    ...base,
+    margin:{l:160,r:60,t:10,b:40},
+    xaxis:{gridcolor:LIGHT,tickfont:{size:10}},
+    yaxis:{autorange:'reversed',gridcolor:'transparent',tickfont:{size:11}},
+  },cfg);
+})();
+</script>
+
+
+<!-- CHATBOT -->
+
+<!-- CHAT BUTTON -->
+
+<button
+id="chat-toggle"
+aria-label="Open AI Assistant"
+>
+🤖
+</button>
+
+
+<!-- CHAT WINDOW -->
+
+<div
+id="chat-popup"
+role="dialog"
+>
+
+<div class="chat-header">
+
+<h3>
+Kolding AI Analyst
+</h3>
+
+</div>
+
+
+<!-- MESSAGES -->
+
+<div id="chat-messages">
+
+<div class="ai-msg welcome">
+
+🏙️ Urban Intelligence Assistant
+
+I can analyse:
+
+• movement patterns  
+• stay behaviour  
+• city vitality  
+• event activity  
+
+Try:
+
+"Why was the city busiest?"
+
+</div>
+
+
+<!-- QUICK QUESTIONS -->
+
+<div class="suggested-questions">
+
+<button
+onclick="quickAsk(this)"
+>
+Peak movement day?
+</button>
+
+<button
+onclick="quickAsk(this)"
+>
+Weekend vs weekday activity
+</button>
+
+<button
+onclick="quickAsk(this)"
+>
+What does stay duration suggest?
+</button>
+
+<button
+onclick="quickAsk(this)"
+>
+Which events increase activity?
+</button>
+
+</div>
+
+</div>
+
+
+<!-- INPUT -->
+
+<div class="chat-input-area">
+
+<div class="input-wrapper">
+
+<textarea
+id="question"
+placeholder="Ask Kolding AI..."
+rows="1"
+></textarea>
+
+<button
+class="send-btn"
+onclick="askAI()"
+>
+➜
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+<p style="text-align:center;font-size:14px">Photo at the top: <a href="https://commons.wikimedia.org/wiki/File:Koldinghus_set_fra_vejen.jpg">Charlotteshj</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, Wikimedia Commons</p>
+</body>
+</html>
