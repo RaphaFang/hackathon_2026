@@ -1437,7 +1437,7 @@ FORECAST HERO
 
 .forecast-hero{
 height:800px;
-background:url('assets/forecast_banner.jpg');
+background:#2f4858;
 background-size:100% 100%;
 background-position:center;
 background-repeat:no-repeat;
